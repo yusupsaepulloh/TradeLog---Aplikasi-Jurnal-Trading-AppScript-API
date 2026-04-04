@@ -2577,12 +2577,6 @@ function renderMonthlyReport(options = {}) {
             <textarea id="monthlyActionPlanInput" oninput="captureMonthlyReportDraft()" placeholder="Tulis target, fokus, dan perbaikan untuk bulan berikutnya...">${esc(actionPlanText)}</textarea>
           </div>
         </div>
-        <div class="monthly-note-actions">
-          <button class="btn-filter secondary" onclick="resetMonthlyReportDraft()" title="Buang perubahan yang belum disimpan dan kembali ke versi tersimpan">Reset Draft</button>
-          <button class="btn-filter" onclick="saveMonthlyReport()">Simpan di Browser</button>
-          <button class="btn-filter secondary" onclick="exportMonthlyReportExcel()">Export Excel</button>
-          <button class="btn-filter secondary" onclick="exportMonthlyReportPdf()">Export PDF</button>
-        </div>
       </div>
     </div>`;
 }
