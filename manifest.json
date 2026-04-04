@@ -1,0 +1,25 @@
+{
+  "name": "Trading Journal",
+  "short_name": "TradeLog",
+  "description": "Professional Trading Journal for Tracking Performance",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#6366f1",
+  "orientation": "portrait-primary",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    {
+      "src": "https://res.cloudinary.com/dl5o7ddua/image/upload/v1774766833/tradingview_logo_qy9ycq.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://res.cloudinary.com/dl5o7ddua/image/upload/v1774766833/tradingview_logo_qy9ycq.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
