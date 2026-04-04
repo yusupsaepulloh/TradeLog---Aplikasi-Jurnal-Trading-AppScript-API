@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trading Journal</title>
+  <meta name="description" content="Professional Trading Journal for Tracking Performance">
+  <meta name="theme-color" content="#6366f1">
+  <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="https://res.cloudinary.com/dl5o7ddua/image/upload/v1774766833/tradingview_logo_qy9ycq.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -39,6 +41,31 @@
       --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
       --shadow: 0 10px 40px -10px rgba(99, 102, 241, 0.12);
       --glass: rgba(255, 255, 255, 0.82);
+    }
+
+    [data-theme="dark"] {
+      /* Aura Dark Theme Pro Palette */
+      --bg: #0f172a;         /* Deep Navy Background */
+      --bg-alt: #1e293b;     /* Dark Slate Surfaces */
+      --bg-input: #334155;   /* Dark Input Background */
+      --border: #334155;     /* Dark Border */
+      --border-accent: #475569; /* Dark Hover Border */
+      
+      --accent: #818cf8;     /* Light Indigo */
+      --accent-glow: rgba(129, 140, 248, 0.15);
+      --accent2: #a78bfa;    /* Light Violet */
+      
+      --green: #34d399;      /* Light Emerald */
+      --green-glow: rgba(52, 211, 153, 0.15);
+      --red: #fb7185;        /* Light Rose */
+      --red-glow: rgba(251, 113, 133, 0.15);
+      --gold: #fbbf24;       /* Light Amber */
+      
+      --text: #f1f5f9;       /* Light Main Text */
+      --text-muted: #94a3b8; /* Light Muted Text */
+      --text-dim: #64748b;   /* Light Dim Text */
+      
+      --glass: rgba(30, 41, 59, 0.85);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -288,8 +315,31 @@
       padding: 0 32px;
       display: flex;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: space-between;
       gap: 20px;
+    }
+    @media(max-width: 768px) { .topbar { padding: 0 16px; height: 60px; } }
+    
+    .topbar-left { display: flex; align-items: center; gap: 20px; }
+    .topbar-right { display: flex; align-items: center; gap: 20px; }
+    
+    .theme-toggle {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+    }
+    .theme-toggle:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
     }
     
     .sync-status {
@@ -340,25 +390,58 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 4px;
+        gap: 2px;
         color: var(--text-muted);
-        font-size: 10px;
+        font-size: 9px;
         font-weight: 700;
         cursor: pointer;
+        flex: 1;
+        min-height: 60px;
+        padding: 8px 4px;
+        border-radius: var(--radius-md);
+        transition: 0.2s;
+      }
+      .mobile-nav-item:hover {
+        background: rgba(255,255,255,0.1);
       }
       .mobile-nav-item.active { color: var(--accent); }
-      .mobile-nav-item i { font-size: 20px; }
+      .mobile-nav-item i { font-size: 22px; }
       #appScreen { padding-bottom: 70px; }
+    }
+
+    @media(max-width: 900px) {
+      .charts-row { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+      .main { padding: 20px; }
+    }
+
+    @media(max-width: 600px) {
+      .nav-btn span.nav-text { display: none; }
+      .main { padding: 16px; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .charts-row { gap: 16px; }
+      .chart-card { padding: 20px; }
+      .filter-bar { flex-direction: column; gap: 12px; }
+      .toast-container { bottom: 80px; right: 16px; left: 16px; }
+    }
+
+    @media(max-width: 500px) {
+      .form-row { grid-template-columns: 1fr; gap: 16px; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .modal { padding: 20px; }
+      .modal-title { font-size: 20px; }
     }
 
     /* MAIN */
     .main { flex: 1; padding: 24px; max-width: 1200px; margin: 0 auto; width: 100%; position: relative; z-index: 1; }
+    @media(max-width: 768px) { .main { padding: 16px; } }
     .section { display: none; }
     .section.active { display: block; animation: fadeUp 0.35s ease; }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
     /* STATS */
     .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-bottom: 32px; }
+    @media(max-width: 768px) { .stats-grid { grid-template-columns: 1fr; gap: 16px; margin-bottom: 24px; } }
     .stat-card { 
       background: var(--bg-alt); 
       border: 1px solid var(--border); 
@@ -369,6 +452,7 @@
       transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
       box-shadow: var(--shadow); 
     }
+    @media(max-width: 768px) { .stat-card { padding: 20px; } }
     .stat-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 20px 40px -10px rgba(0,0,0,0.06); }
     .stat-card::after { 
       content: ''; 
@@ -458,15 +542,28 @@
       gap: 12px; 
       margin-bottom: 24px; 
       flex-wrap: wrap; 
-      background: #fff;
-      padding: 12px;
+      background: var(--bg-alt);
+      padding: 16px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
       box-shadow: var(--shadow-sm);
     }
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 200px;
+    }
+    .filter-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
     .filter-input { 
       padding: 10px 16px; 
-      background: #f8fafc; 
+      background: var(--bg-input); 
       border: 1px solid var(--border); 
       color: var(--text); 
       border-radius: 10px; 
@@ -477,10 +574,10 @@
       flex: 2; 
       min-width: 200px; 
     }
-    .filter-input:focus { border-color: var(--accent); background: #fff; }
+    .filter-input:focus { border-color: var(--accent); background: var(--bg); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); }
     .filter-select { 
       padding: 10px 16px; 
-      background: #f8fafc; 
+      background: var(--bg-input); 
       border: 1px solid var(--border); 
       color: var(--text); 
       border-radius: 10px; 
@@ -488,9 +585,35 @@
       font-size: 13px; 
       outline: none; 
       cursor: pointer; 
+      transition: 0.2s;
       flex: 1;
-      min-width: 140px;
+      min-width: 140px; 
     }
+    .filter-select:focus { border-color: var(--accent); background: var(--bg); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); }
+    .filter-actions {
+      display: flex;
+      gap: 8px;
+      align-items: end;
+    }
+    .btn-filter {
+      padding: 10px 16px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-filter:hover { background: var(--accent2); }
+    .btn-filter.secondary {
+      background: var(--bg-input);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-filter.secondary:hover { background: var(--border); }
 
     /* TRADE CARDS */
     .trades-list { display: grid; grid-template-columns: 1fr; gap: 20px; }
@@ -772,10 +895,73 @@
     .toast.info    { border-left: 4px solid var(--accent); color: var(--accent); }
     @keyframes toastIn { from { opacity: 0; transform: translateX(40px) scale(0.9); } to { opacity: 1; transform: none; } }
 
-    /* LOADING */
-    .loading { display: flex; align-items: center; justify-content: center; padding: 60px; color: var(--muted); font-family: var(--mono); font-size: 13px; gap: 10px; }
-    .spinner { width: 18px; height: 18px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    /* ACCESSIBILITY */
+    .focus-visible:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    
+    /* Skip link for screen readers */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 6px;
+      background: var(--accent);
+      color: white;
+      padding: 8px;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      z-index: 1001;
+    }
+    .skip-link:focus { top: 6px; }
+    @keyframes skeleton-loading {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .skeleton-card {
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 16px;
+    }
+    .skeleton-text {
+      height: 16px;
+      margin-bottom: 8px;
+    }
+    .skeleton-text:last-child { margin-bottom: 0; width: 60%; }
+    .skeleton-title { height: 24px; width: 40%; margin-bottom: 16px; }
+    .empty-state-icon {
+      font-size: 64px;
+      margin-bottom: 20px;
+      opacity: 0.5;
+    }
+    .empty-state-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .empty-state-description {
+      font-family: var(--mono);
+      font-size: 14px;
+      margin-bottom: 24px;
+      max-width: 300px;
+    }
+    .empty-state-action {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      font-family: var(--sans);
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .empty-state-action:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+    }
 
     @media(max-width: 600px) {
       .nav-btn span.nav-text { display: none; }
@@ -785,6 +971,8 @@
   </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  
   <div class="glow-orb orb1"></div>
   <div class="glow-orb orb2"></div>
 
@@ -860,12 +1048,19 @@
 
     <div class="content-area">
       <header class="topbar">
-        <div class="sync-status">
-          <span class="realtime-dot"></span> Live Terminal
+        <div class="topbar-left">
+          <div class="sync-status">
+            <span class="realtime-dot"></span> Live Terminal
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="theme-toggle focus-visible" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
+            <i>🌙</i>
+          </button>
         </div>
       </header>
 
-      <main class="main">
+      <main class="main" id="main-content">
         <div class="section active" id="secDashboard">
           <div id="dashboardContent"><div class="loading"><div class="spinner"></div> Memuat data...</div></div>
         </div>
@@ -876,17 +1071,37 @@
             <button class="btn-add" onclick="openModal()">＋ Tambah Trading</button>
           </div>
           <div class="filter-bar">
-            <input class="filter-input" id="searchFilter" placeholder="🔍 Cari pair / catatan..." oninput="renderTrades()">
-            <select class="filter-select" id="arahFilter" onchange="renderTrades()">
-              <option value="">Semua Arah</option>
-              <option value="LONG">Long</option>
-              <option value="SHORT">Short</option>
-            </select>
-            <select class="filter-select" id="resultFilter" onchange="renderTrades()">
-              <option value="">Semua Hasil</option>
-              <option value="profit">Profit</option>
-              <option value="loss">Loss</option>
-            </select>
+            <div class="filter-group">
+              <label class="filter-label" for="searchFilter">Pencarian</label>
+              <input class="filter-input focus-visible" id="searchFilter" placeholder="🔍 Cari pair / catatan..." oninput="renderTrades()">
+            </div>
+            <div class="filter-group">
+              <label class="filter-label" for="arahFilter">Arah Trading</label>
+              <select class="filter-select focus-visible" id="arahFilter" onchange="renderTrades()">
+                <option value="">Semua Arah</option>
+                <option value="LONG">Long</option>
+                <option value="SHORT">Short</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label class="filter-label" for="resultFilter">Hasil Trading</label>
+              <select class="filter-select focus-visible" id="resultFilter" onchange="renderTrades()">
+                <option value="">Semua Hasil</option>
+                <option value="profit">Profit</option>
+                <option value="loss">Loss</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label class="filter-label" for="sortFilter">Urutkan</label>
+              <select class="filter-select focus-visible" id="sortFilter" onchange="renderTrades()">
+                <option value="newest">Terbaru</option>
+                <option value="oldest">Terlama</option>
+                <option value="pnl-high">PnL Tertinggi</option>
+                <option value="pnl-low">PnL Terendah</option>
+                <option value="pair-asc">Pair A-Z</option>
+                <option value="pair-desc">Pair Z-A</option>
+              </select>
+            </div>
           </div>
           <div id="tradesList"><div class="loading"><div class="spinner"></div> Memuat trades...</div></div>
         </div>
@@ -898,14 +1113,17 @@
     </div>
 
     <nav class="mobile-nav">
-      <div class="mobile-nav-item active" onclick="switchSection('dashboard')" id="mNavDashboard">
+      <div class="mobile-nav-item focus-visible active" onclick="switchSection('dashboard')" id="mNavDashboard">
         <i>📊</i> Dashboard
       </div>
-      <div class="mobile-nav-item" onclick="switchSection('journal')" id="mNavJournal">
+      <div class="mobile-nav-item focus-visible" onclick="switchSection('journal')" id="mNavJournal">
         <i>📓</i> Jurnal
       </div>
-      <div class="mobile-nav-item" onclick="switchSection('report')" id="mNavReport">
+      <div class="mobile-nav-item focus-visible" onclick="switchSection('report')" id="mNavReport">
         <i>📋</i> Laporan
+      </div>
+      <div class="mobile-nav-item focus-visible" onclick="doLogout()" style="color: var(--red);">
+        <i>🚪</i> Keluar
       </div>
     </nav>
   </div>
@@ -1138,6 +1356,28 @@ function showApp() {
   loadAll();
   if (S.timer) clearInterval(S.timer);
   S.timer = setInterval(() => loadAll(true), 15000);
+  initTheme();
+}
+
+function initTheme() {
+  const savedTheme = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  updateThemeIcon(savedTheme);
+}
+
+function toggleTheme() {
+  const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+  const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', newTheme);
+  localStorage.setItem('theme', newTheme);
+  updateThemeIcon(newTheme);
+}
+
+function updateThemeIcon(theme) {
+  const themeIcon = document.querySelector('.theme-toggle i');
+  if (themeIcon) {
+    themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+  }
 }
 
 async function loadAll(silent=false) {
@@ -1240,12 +1480,28 @@ function renderDashboard() {
         <div class="chart-title">🏆 Top Performing Pairs</div>
         <table class="pair-table">
           <thead><tr><th>Pair Asset</th><th>Count</th><th>PnL ($)</th><th>WR%</th></tr></thead>
-          <tbody>${pairRows||'<tr><td colspan="4" style="color:var(--text-muted);text-align:center;padding:40px;font-family:var(--mono);font-size:12px">No performance data yet.</td></tr>'}</tbody>
+          <tbody>${pairRows||`
+            <tr>
+              <td colspan="4">
+                <div class="empty-state">
+                  <div class="empty-state-icon">📊</div>
+                  <div class="empty-state-title">Belum Ada Data Trading</div>
+                  <div class="empty-state-description">Mulai catat trade pertama Anda untuk melihat performa pair trading.</div>
+                  <button class="empty-state-action" onclick="switchSection('journal')">Tambah Trade Pertama</button>
+                </div>
+              </td>
+            </tr>`}</tbody>
         </table>
       </div>
       <div class="chart-card">
         <div class="chart-title">📈 Monthly PnL History</div>
-        ${monthly.length ? `<div class="month-bars">${bars}</div>` : '<div style="color:var(--text-muted);font-family:var(--mono);font-size:13px;text-align:center;padding:60px">Activity log empty.</div>'}
+        ${monthly.length ? `<div class="month-bars">${bars}</div>` : `
+          <div class="empty-state">
+            <div class="empty-state-icon">📈</div>
+            <div class="empty-state-title">Riwayat PnL Kosong</div>
+            <div class="empty-state-description">Data trading bulanan akan muncul setelah Anda mencatat beberapa trade.</div>
+            <button class="empty-state-action" onclick="switchSection('journal')">Mulai Trading</button>
+          </div>`}
       </div>
     </div>`;
 }
@@ -1257,8 +1513,9 @@ function renderTrades() {
   const search = (document.getElementById("searchFilter").value||"").toLowerCase();
   const arah   = document.getElementById("arahFilter").value;
   const result = document.getElementById("resultFilter").value;
+  const sort   = document.getElementById("sortFilter").value;
 
-  const filtered = S.trades.filter(t => {
+  let filtered = S.trades.filter(t => {
     const pnl = parseFloat(t.hasilPnL)||0;
     if (search && !((t.pair||"").toLowerCase().includes(search)||(t.alasanEntry||"").toLowerCase().includes(search)||(t.catatanEvaluasi||"").toLowerCase().includes(search))) return false;
     if (arah && t.arah!==arah) return false;
@@ -1267,9 +1524,39 @@ function renderTrades() {
     return true;
   });
 
+  // Apply sorting
+  filtered.sort((a, b) => {
+    switch(sort) {
+      case 'oldest':
+        return new Date(a.tanggal) - new Date(b.tanggal);
+      case 'pnl-high':
+        return (parseFloat(b.hasilPnL)||0) - (parseFloat(a.hasilPnL)||0);
+      case 'pnl-low':
+        return (parseFloat(a.hasilPnL)||0) - (parseFloat(b.hasilPnL)||0);
+      case 'pair-asc':
+        return (a.pair||"").localeCompare(b.pair||"");
+      case 'pair-desc':
+        return (b.pair||"").localeCompare(a.pair||"");
+      default: // newest
+        return new Date(b.tanggal) - new Date(a.tanggal);
+    }
+  });
+
   const el = document.getElementById("tradesList");
   if (!filtered.length) {
-    el.innerHTML = `<div class="no-trades"><span class="emoji">📭</span>${S.trades.length===0?"Start your journey by adding your first trade.":"No matches found for your active filters."}</div>`;
+    el.innerHTML = S.trades.length === 0 ? `
+      <div class="empty-state">
+        <div class="empty-state-icon">📝</div>
+        <div class="empty-state-title">Belum Ada Trade</div>
+        <div class="empty-state-description">Mulai perjalanan trading Anda dengan mencatat trade pertama.</div>
+        <button class="empty-state-action" onclick="openModal()">Tambah Trade Pertama</button>
+      </div>` : `
+      <div class="empty-state">
+        <div class="empty-state-icon">🔍</div>
+        <div class="empty-state-title">Tidak Ada Hasil Pencarian</div>
+        <div class="empty-state-description">Coba ubah filter atau kata kunci pencarian Anda.</div>
+        <button class="empty-state-action" onclick="clearFilters()">Reset Filter</button>
+      </div>`;
     return;
   }
 
@@ -1319,6 +1606,14 @@ function renderTrades() {
 function toggleDetail(id) {
   const el = document.getElementById("d_"+id);
   if (el) el.style.display = el.style.display==="none" ? "block" : "none";
+}
+
+function clearFilters() {
+  document.getElementById("searchFilter").value = "";
+  document.getElementById("arahFilter").value = "";
+  document.getElementById("resultFilter").value = "";
+  document.getElementById("sortFilter").value = "newest";
+  renderTrades();
 }
 
 // ══════════════════════════════════════════════
@@ -1572,6 +1867,19 @@ function autoCalcRRR() {
   } else {
     rrrInput.value = 0;
   }
+}
+
+// Register Service Worker for PWA
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then((registration) => {
+        console.log('SW registered: ', registration);
+      })
+      .catch((registrationError) => {
+        console.log('SW registration failed: ', registrationError);
+      });
+  });
 }
 
 </script>
