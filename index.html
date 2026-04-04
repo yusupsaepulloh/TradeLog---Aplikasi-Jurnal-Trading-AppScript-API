@@ -17,6 +17,28 @@
       --bg-input: #ffffff;   /* Input Field Background */
       --border: #e2e8f0;     /* Soft Border */
       --border-accent: #cbd5e1; /* Hover Border */
+      --surface-soft: #f8fafc;
+      --surface-muted: #f1f5f9;
+      --surface-contrast: #ffffff;
+      --surface-sidebar: #fcfdfe;
+      --surface-hover: rgba(15, 23, 42, 0.04);
+      --surface-inset: rgba(15, 23, 42, 0.03);
+      --line-soft: #f1f5f9;
+      --modal-bg: rgba(255, 255, 255, 0.95);
+      --toast-bg: #ffffff;
+      --focus-fill: #ffffff;
+      --readonly-bg: #f1f5f9;
+      --readonly-border: #e2e8f0;
+      --badge-long-bg: #ecfdf5;
+      --badge-long-border: #d1fae5;
+      --badge-short-bg: #fff1f2;
+      --badge-short-border: #ffe4e6;
+      --badge-tf-bg: #eef2ff;
+      --badge-tf-border: #e0e7ff;
+      --badge-sltp-bg: #fffbeb;
+      --badge-sltp-border: #fef3c7;
+      --badge-rrr-bg: #f8fafc;
+      --badge-rrr-border: #e2e8f0;
       
       --accent: #6366f1;     /* Vibrant Indigo */
       --accent-glow: rgba(99, 102, 241, 0.15);
@@ -50,6 +72,28 @@
       --bg-input: #334155;   /* Dark Input Background */
       --border: #334155;     /* Dark Border */
       --border-accent: #475569; /* Dark Hover Border */
+      --surface-soft: #162033;
+      --surface-muted: #233044;
+      --surface-contrast: #334155;
+      --surface-sidebar: #111827;
+      --surface-hover: rgba(148, 163, 184, 0.12);
+      --surface-inset: rgba(148, 163, 184, 0.08);
+      --line-soft: rgba(148, 163, 184, 0.12);
+      --modal-bg: rgba(15, 23, 42, 0.94);
+      --toast-bg: #1e293b;
+      --focus-fill: #3b4c63;
+      --readonly-bg: #233044;
+      --readonly-border: #475569;
+      --badge-long-bg: rgba(52, 211, 153, 0.12);
+      --badge-long-border: rgba(52, 211, 153, 0.28);
+      --badge-short-bg: rgba(251, 113, 133, 0.12);
+      --badge-short-border: rgba(251, 113, 133, 0.28);
+      --badge-tf-bg: rgba(129, 140, 248, 0.12);
+      --badge-tf-border: rgba(129, 140, 248, 0.28);
+      --badge-sltp-bg: rgba(251, 191, 36, 0.12);
+      --badge-sltp-border: rgba(251, 191, 36, 0.28);
+      --badge-rrr-bg: rgba(148, 163, 184, 0.08);
+      --badge-rrr-border: rgba(148, 163, 184, 0.18);
       
       --accent: #818cf8;     /* Light Indigo */
       --accent-glow: rgba(129, 140, 248, 0.15);
@@ -167,9 +211,9 @@
       letter-spacing: -1.5px; 
     }
     .auth-sub { text-align: center; color: var(--text-muted); font-family: var(--mono); font-size: 11px; margin-bottom: 32px; letter-spacing: 2px; text-transform: uppercase; }
-    .auth-tabs { display: flex; gap: 8px; background: #f1f5f9; border-radius: 12px; padding: 6px; margin-bottom: 28px; }
+    .auth-tabs { display: flex; gap: 8px; background: var(--surface-muted); border-radius: 12px; padding: 6px; margin-bottom: 28px; }
     .auth-tab { flex: 1; padding: 10px; border: none; background: transparent; color: var(--text-muted); font-family: var(--sans); font-weight: 700; font-size: 13px; border-radius: 8px; cursor: pointer; transition: 0.2s; }
-    .auth-tab.active { background: #fff; color: var(--text); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .auth-tab.active { background: var(--surface-contrast); color: var(--text); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
     
     .form-group { margin-bottom: 20px; }
     .form-group label { display: block; font-size: 10px; font-weight: 800; color: var(--text-muted); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; font-family: var(--mono); }
@@ -219,7 +263,7 @@
 
     .sidebar {
       width: 260px;
-      background: #fcfdfe;
+      background: var(--surface-sidebar);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
@@ -271,7 +315,7 @@
 
     .nav-item:hover {
       color: var(--text);
-      background: rgba(255,255,255,0.03);
+      background: var(--surface-hover);
     }
 
     .nav-item.active {
@@ -292,7 +336,7 @@
       align-items: center;
       gap: 12px;
       padding: 12px;
-      background: rgba(255,255,255,0.02);
+      background: var(--surface-inset);
       border-radius: var(--radius-md);
       margin-bottom: 12px;
     }
@@ -400,12 +444,41 @@
         padding: 8px 4px;
         border-radius: var(--radius-md);
         transition: 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+      .mobile-nav-item::after {
+        content: '';
+        position: absolute;
+        top: 4px;
+        left: 50%;
+        width: 26px;
+        height: 3px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+        transform: translateX(-50%) scaleX(0.3);
+        opacity: 0;
+        transition: 0.25s ease;
       }
       .mobile-nav-item:hover {
-        background: rgba(255,255,255,0.1);
+        background: var(--surface-hover);
       }
-      .mobile-nav-item.active { color: var(--accent); }
-      .mobile-nav-item i { font-size: 22px; }
+      .mobile-nav-item.active {
+        color: var(--accent);
+        background: rgba(99, 102, 241, 0.12);
+        box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.18);
+      }
+      .mobile-nav-item.active::after {
+        opacity: 1;
+        transform: translateX(-50%) scaleX(1);
+      }
+      .mobile-nav-item i {
+        font-size: 22px;
+        transition: transform 0.2s ease;
+      }
+      .mobile-nav-item.active i {
+        transform: translateY(-2px) scale(1.05);
+      }
       #appScreen { padding-bottom: 70px; }
     }
 
@@ -501,7 +574,7 @@
     
     .month-bars { display: flex; align-items: flex-end; gap: 12px; height: 160px; margin-top: 20px; }
     .month-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; }
-    .month-bar-container { flex: 1; display: flex; align-items: flex-end; width: 100%; background: #f8fafc; border-radius: 8px; position: relative; }
+    .month-bar-container { flex: 1; display: flex; align-items: flex-end; width: 100%; background: var(--surface-soft); border-radius: 8px; position: relative; }
     .month-bar { width: 100%; border-radius: 8px; min-height: 4px; transition: 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
     .month-bar.pos { background: linear-gradient(180deg, var(--green), rgba(16, 185, 129, 0.1)); }
     .month-bar.neg { background: linear-gradient(0deg, var(--red), rgba(244, 63, 94, 0.1)); align-self: flex-start; }
@@ -655,21 +728,21 @@
       text-transform: uppercase; 
       border: 1px solid transparent;
     }
-    .badge-long { background: #ecfdf5; color: var(--green); border-color: #d1fae5; }
-    .badge-short { background: #fff1f2; color: var(--red); border-color: #ffe4e6; }
-    .badge-tf { background: #eef2ff; color: var(--accent); border-color: #e0e7ff; }
-    .badge-sltp { background: #fffbeb; color: var(--gold); border-color: #fef3c7; }
-    .badge-rrr { background: #f8fafc; color: var(--text-muted); border-color: var(--border); }
+    .badge-long { background: var(--badge-long-bg); color: var(--green); border-color: var(--badge-long-border); }
+    .badge-short { background: var(--badge-short-bg); color: var(--red); border-color: var(--badge-short-border); }
+    .badge-tf { background: var(--badge-tf-bg); color: var(--accent); border-color: var(--badge-tf-border); }
+    .badge-sltp { background: var(--badge-sltp-bg); color: var(--gold); border-color: var(--badge-sltp-border); }
+    .badge-rrr { background: var(--badge-rrr-bg); color: var(--text-muted); border-color: var(--badge-rrr-border); }
     
     .trade-prices { 
       display: grid; 
       grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); 
       gap: 24px; 
       padding: 20px; 
-      background: #f8fafc; 
+      background: var(--surface-soft); 
       border-radius: 12px;
       margin-bottom: 20px;
-      border: 1px solid #f1f5f9;
+      border: 1px solid var(--line-soft);
     }
     .price-item { display: flex; flex-direction: column; gap: 4px; }
     .price-label { font-size: 10px; font-weight: 800; color: var(--text-muted); font-family: var(--mono); text-transform: uppercase; letter-spacing: 1px; }
@@ -743,13 +816,156 @@
       justify-content: space-between; 
       align-items: center; 
       padding: 16px 0; 
-      border-bottom: 1px solid #f1f5f9; 
+      border-bottom: 1px solid var(--line-soft); 
       font-family: var(--mono); 
       font-size: 14px; 
       color: var(--text); 
     }
     .streak-item:last-child { border-bottom: none; }
     .streak-val { font-weight: 800; font-size: 20px; }
+    .monthly-overview-card,
+    .monthly-note-card { grid-column: 1 / -1; }
+    .monthly-toolbar {
+      align-items: end;
+      margin-bottom: 24px;
+    }
+    .monthly-toolbar .filter-group {
+      flex: 1;
+      min-width: 220px;
+    }
+    .monthly-toolbar .filter-actions {
+      margin-left: auto;
+      flex-wrap: wrap;
+    }
+    .monthly-save-status {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .monthly-save-status.saved {
+      color: var(--green);
+      background: rgba(16, 185, 129, 0.08);
+      border-color: rgba(16, 185, 129, 0.18);
+    }
+    .monthly-save-status.dirty {
+      color: var(--gold);
+      background: rgba(245, 158, 11, 0.08);
+      border-color: rgba(245, 158, 11, 0.18);
+    }
+    .monthly-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+    }
+    .monthly-kpi {
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+    }
+    .monthly-kpi-label {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      font-family: var(--mono);
+      margin-bottom: 10px;
+    }
+    .monthly-kpi-value {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: var(--text);
+      font-family: var(--mono);
+      line-height: 1;
+    }
+    .monthly-kpi-value.pos { color: var(--green); }
+    .monthly-kpi-value.neg { color: var(--red); }
+    .monthly-kpi-sub {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-weight: 700;
+    }
+    .monthly-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .monthly-list-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .monthly-list-item:last-child { border-bottom: none; }
+    .monthly-list-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.3px;
+    }
+    .monthly-list-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .monthly-list-value {
+      font-size: 16px;
+      font-weight: 800;
+      font-family: var(--mono);
+      white-space: nowrap;
+    }
+    .monthly-list-value.pos { color: var(--green); }
+    .monthly-list-value.neg { color: var(--red); }
+    .monthly-empty {
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.7;
+      padding: 12px 0;
+    }
+    .monthly-inline-note {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(99, 102, 241, 0.06);
+      border: 1px solid rgba(99, 102, 241, 0.12);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .monthly-note-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    @media(max-width: 768px) {
+      .monthly-toolbar .filter-group {
+        min-width: 100%;
+      }
+      .monthly-toolbar .filter-actions {
+        width: 100%;
+      }
+      .monthly-toolbar .btn-filter {
+        flex: 1;
+      }
+    }
 
     /* MODAL */
     .modal-overlay { 
@@ -762,7 +978,7 @@
     }
     .modal-overlay.active { opacity: 1; visibility: visible; }
     .modal { 
-      background: rgba(255, 255, 255, 0.95); 
+      background: var(--modal-bg); 
       border: 1px solid var(--border); 
       border-radius: var(--radius-lg); 
       width: 640px; 
@@ -808,7 +1024,7 @@
       justify-content: space-between; 
       align-items: center; 
       padding: 16px 0; 
-      border-bottom: 1px solid #f1f5f9; 
+      border-bottom: 1px solid var(--line-soft); 
       font-family: var(--mono); 
       font-size: 14px; 
       color: var(--text); 
@@ -830,7 +1046,7 @@
     .form-group input, .form-group select, .form-group textarea {
       width: 100%;
       padding: 14px 18px;
-      background: #f8fafc;
+      background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 12px;
       color: var(--text);
@@ -841,7 +1057,7 @@
     }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus { 
       border-color: var(--accent); 
-      background: #fff; 
+      background: var(--focus-fill); 
       box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1); 
     }
     .form-group select {
@@ -852,7 +1068,13 @@
       background-size: 16px;
     }
     .form-group textarea { min-height: 100px; resize: vertical; }
-    .input-readonly { background: #f1f5f9 !important; border-color: #e2e8f0 !important; cursor: not-allowed; opacity: 0.8; }
+    .input-readonly { background: var(--readonly-bg) !important; border-color: var(--readonly-border) !important; cursor: not-allowed; opacity: 0.8; }
+    .filter-input::placeholder,
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--text-dim);
+      opacity: 1;
+    }
 
     .modal-footer { display: flex; gap: 16px; margin-top: 32px; }
     .btn-cancel, .btn-save { 
@@ -865,8 +1087,8 @@
       letter-spacing: 1px;
       display: flex; align-items: center; justify-content: center; gap: 8px;
     }
-    .btn-cancel { background: #f1f5f9; border: 1px solid var(--border); color: var(--text-muted); }
-    .btn-cancel:hover { background: #e2e8f0; color: var(--text); }
+    .btn-cancel { background: var(--surface-muted); border: 1px solid var(--border); color: var(--text-muted); }
+    .btn-cancel:hover { background: var(--border-accent); color: var(--text); }
     .btn-save { 
       background: linear-gradient(135deg, var(--accent), var(--accent2)); 
       border: none; color: #fff; 
@@ -885,7 +1107,7 @@
       animation: toastIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
       box-shadow: 0 20px 40px rgba(0,0,0,0.08); 
       border: 1px solid var(--border); 
-      background: #fff; 
+      background: var(--toast-bg); 
       display: flex;
       align-items: center;
       gap: 12px;
@@ -944,6 +1166,7 @@
     .empty-state-description {
       font-family: var(--mono);
       font-size: 14px;
+      color: var(--text-muted);
       margin-bottom: 24px;
       max-width: 300px;
     }
@@ -961,6 +1184,9 @@
     .empty-state-action:hover {
       transform: translateY(-2px);
       box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+    }
+    [data-theme="dark"] .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
     }
 
     @media(max-width: 600px) {
@@ -1030,6 +1256,9 @@
         </div>
         <div class="nav-item" onclick="switchSection('report')" id="navReport">
           <i>📋</i> <span>Laporan</span>
+        </div>
+        <div class="nav-item" onclick="switchSection('monthlyReport')" id="navMonthlyReport">
+          <i>&#128197;</i> <span>Laporan Bulanan</span>
         </div>
       </nav>
       <div class="sidebar-footer">
@@ -1109,6 +1338,9 @@
         <div class="section" id="secReport">
           <div id="reportContent"><div class="loading"><div class="spinner"></div> Memuat laporan...</div></div>
         </div>
+        <div class="section" id="secMonthlyReport">
+          <div id="monthlyReportContent"><div class="loading"><div class="spinner"></div> Memuat laporan bulanan...</div></div>
+        </div>
       </main>
     </div>
 
@@ -1121,6 +1353,9 @@
       </div>
       <div class="mobile-nav-item focus-visible" onclick="switchSection('report')" id="mNavReport">
         <i>📋</i> Laporan
+      </div>
+      <div class="mobile-nav-item focus-visible" onclick="switchSection('monthlyReport')" id="mNavMonthlyReport">
+        <i>&#128197;</i> Bulanan
       </div>
       <div class="mobile-nav-item focus-visible" onclick="doLogout()" style="color: var(--red);">
         <i>🚪</i> Keluar
@@ -1227,7 +1462,8 @@ const API_URL = "https://script.google.com/macros/s/AKfycbz-lHXjlj0iC3YaYtOGB2mL
 // ══════════════════════════════════════════════
 const S = {
   token: null, user: null, trades: [], stats: null,
-  editId: null, sltp: 'TP', timer: null
+  editId: null, sltp: 'TP', timer: null,
+  monthlyReports: {}, monthlyReportDrafts: {}, monthlyReportMonth: ""
 };
 
 // ══════════════════════════════════════════════
@@ -1324,13 +1560,15 @@ function saveSession(data) {
   showApp();
 }
 
-async function doLogout() {
+async function doLogout(skipConfirm=false) {
+  if (!skipConfirm && !confirm("Yakin mau keluar dari akun ini?")) return;
   if (S.token) api({ action:"logout", token:S.token }); // fire & forget
   clearSession();
 }
 
 function clearSession() {
   S.token=null; S.user=null; S.trades=[]; S.stats=null;
+  S.monthlyReports={}; S.monthlyReportDrafts={}; S.monthlyReportMonth="";
   localStorage.removeItem("tj2");
   if (S.timer) clearInterval(S.timer);
   document.getElementById("authScreen").classList.remove("hidden");
@@ -1353,6 +1591,7 @@ function showApp() {
   document.getElementById("userAvatar").textContent = S.user.avatar || "🦁";
   document.getElementById("userName").textContent   = S.user.displayName;
   document.getElementById("userHandle").textContent = "@" + (S.user.username || "user");
+  loadMonthlyReports();
   loadAll();
   if (S.timer) clearInterval(S.timer);
   S.timer = setInterval(() => loadAll(true), 15000);
@@ -1391,6 +1630,7 @@ async function loadAll(silent=false) {
   renderDashboard();
   renderTrades();
   renderReport();
+  renderMonthlyReport();
 }
 
 function switchSection(name) {
@@ -1676,8 +1916,707 @@ function row(label, val, color) {
 }
 
 // ══════════════════════════════════════════════
-// MODAL
+// MONTHLY REPORT
 // ══════════════════════════════════════════════
+function getMonthlyReportsStorageKey() {
+  return "tj2-monthly-reports-" + (S.user && S.user.userId ? S.user.userId : "guest");
+}
+
+function loadMonthlyReports() {
+  S.monthlyReports = {};
+  S.monthlyReportDrafts = {};
+  S.monthlyReportMonth = "";
+
+  if (!S.user) return;
+
+  const raw = localStorage.getItem(getMonthlyReportsStorageKey());
+  if (!raw) return;
+
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object") {
+      S.monthlyReports = parsed;
+    }
+  } catch (e) {
+    localStorage.removeItem(getMonthlyReportsStorageKey());
+  }
+}
+
+function persistMonthlyReports() {
+  if (!S.user) return;
+  localStorage.setItem(getMonthlyReportsStorageKey(), JSON.stringify(S.monthlyReports));
+}
+
+function getCurrentMonthKey() {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+}
+
+function parseFlexibleDate(value) {
+  if (!value && value !== 0) return null;
+
+  if (value instanceof Date) {
+    return Number.isNaN(value.getTime()) ? null : value;
+  }
+
+  const str = String(value).trim();
+  if (!str) return null;
+
+  const isoLike = str.match(/^(\d{4})[-/.](\d{1,2})(?:[-/.](\d{1,2}))?/);
+  if (isoLike) {
+    return new Date(Number(isoLike[1]), Number(isoLike[2]) - 1, Number(isoLike[3] || 1));
+  }
+
+  const dmyLike = str.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);
+  if (dmyLike) {
+    return new Date(Number(dmyLike[3]), Number(dmyLike[2]) - 1, Number(dmyLike[1]));
+  }
+
+  const parsed = new Date(str);
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
+}
+
+function getMonthKeyFromDate(date) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+}
+
+function normalizeMonthKey(value) {
+  const parsed = parseFlexibleDate(value);
+  if (parsed) return getMonthKeyFromDate(parsed);
+
+  const str = String(value || "").trim();
+  const directMonth = str.match(/^(\d{4})-(\d{2})$/);
+  if (directMonth) return `${directMonth[1]}-${directMonth[2]}`;
+
+  const yearMonth = str.match(/(\d{4})[-/.](\d{1,2})/);
+  if (yearMonth) return `${yearMonth[1]}-${String(yearMonth[2]).padStart(2, "0")}`;
+
+  const dayMonthYear = str.match(/(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})/);
+  if (dayMonthYear) return `${dayMonthYear[3]}-${String(dayMonthYear[2]).padStart(2, "0")}`;
+
+  return "";
+}
+
+function getTradeMonthKey(tanggal) {
+  return normalizeMonthKey(tanggal);
+}
+
+function toNumber(value) {
+  const n = parseFloat(value);
+  return Number.isFinite(n) ? n : 0;
+}
+
+function roundValue(value) {
+  return Math.round((Number(value) + Number.EPSILON) * 100) / 100;
+}
+
+function formatNumber(value) {
+  const rounded = roundValue(value);
+  return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2);
+}
+
+function formatSignedNumber(value) {
+  const sign = value > 0 ? "+" : "";
+  return sign + formatNumber(value);
+}
+
+function formatMonthLabel(monthKey) {
+  if (!monthKey || !/^\d{4}-\d{2}$/.test(monthKey)) return monthKey || "-";
+  const [year, month] = monthKey.split("-").map(Number);
+  return new Intl.DateTimeFormat("id-ID", { month: "long", year: "numeric" }).format(new Date(year, month - 1, 1));
+}
+
+function formatSavedAt(value) {
+  if (!value) return "-";
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return "-";
+  return new Intl.DateTimeFormat("id-ID", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit"
+  }).format(d);
+}
+
+function getMonthlyReportField(monthKey, field) {
+  const draft = S.monthlyReportDrafts[monthKey];
+  if (draft && Object.prototype.hasOwnProperty.call(draft, field)) {
+    return draft[field];
+  }
+
+  const saved = S.monthlyReports[monthKey] || {};
+  return saved[field] || "";
+}
+
+function isMonthlyReportDirty(monthKey) {
+  const draft = S.monthlyReportDrafts[monthKey];
+  if (!draft) return false;
+
+  const saved = S.monthlyReports[monthKey] || {};
+  return ["summary", "lessons", "actionPlan"].some(field => (draft[field] || "") !== (saved[field] || ""));
+}
+
+function captureMonthlyReportDraft(targetMonthKey) {
+  const period = document.getElementById("monthlyReportPeriod");
+  if (!period) return;
+
+  const monthKey = targetMonthKey || S.monthlyReportMonth || period.value || getCurrentMonthKey();
+  S.monthlyReportMonth = monthKey;
+  S.monthlyReportDrafts[monthKey] = {
+    summary: (document.getElementById("monthlySummaryInput") || {}).value || "",
+    lessons: (document.getElementById("monthlyLessonsInput") || {}).value || "",
+    actionPlan: (document.getElementById("monthlyActionPlanInput") || {}).value || ""
+  };
+}
+
+function resetMonthlyReportDraft() {
+  const monthKey = S.monthlyReportMonth || getCurrentMonthKey();
+  delete S.monthlyReportDrafts[monthKey];
+  renderMonthlyReport({ captureDraft: false });
+  showToast("Perubahan yang belum disimpan untuk " + formatMonthLabel(monthKey) + " dibuang", "info");
+}
+
+function changeMonthlyReportPeriod(value) {
+  captureMonthlyReportDraft(S.monthlyReportMonth || getCurrentMonthKey());
+  S.monthlyReportMonth = value || getCurrentMonthKey();
+  renderMonthlyReport({ captureDraft: false });
+}
+
+function buildMonthlyTradeSummary(monthKey) {
+  const trades = S.trades.filter(t => getTradeMonthKey(t.tanggal) === monthKey);
+  const pairMap = {};
+  const statMonth = ((S.stats && S.stats.monthlyPnL) || []).find(m => normalizeMonthKey(m.month) === monthKey);
+
+  let totalPnL = 0;
+  let wins = 0;
+  let losses = 0;
+  let flat = 0;
+  let totalRRR = 0;
+  let rrrCount = 0;
+  let bestTrade = null;
+  let worstTrade = null;
+
+  trades.forEach(t => {
+    const pnl = toNumber(t.hasilPnL);
+    const rrr = parseFloat(t.rrr);
+    const pair = (t.pair || "-").trim() || "-";
+
+    totalPnL += pnl;
+    if (pnl > 0) wins++;
+    else if (pnl < 0) losses++;
+    else flat++;
+
+    if (Number.isFinite(rrr) && rrr !== 0) {
+      totalRRR += rrr;
+      rrrCount++;
+    }
+
+    if (!bestTrade || pnl > bestTrade.pnl) bestTrade = { pair, tanggal: t.tanggal, pnl };
+    if (!worstTrade || pnl < worstTrade.pnl) worstTrade = { pair, tanggal: t.tanggal, pnl };
+
+    if (!pairMap[pair]) pairMap[pair] = { pair, trades: 0, wins: 0, pnl: 0 };
+    pairMap[pair].trades++;
+    pairMap[pair].pnl += pnl;
+    if (pnl > 0) pairMap[pair].wins++;
+  });
+
+  const pairStats = Object.values(pairMap)
+    .map(p => ({
+      ...p,
+      pnl: roundValue(p.pnl),
+      winRate: p.trades ? Math.round((p.wins / p.trades) * 100) : 0
+    }))
+    .sort((a, b) => (b.pnl - a.pnl) || (b.trades - a.trades) || a.pair.localeCompare(b.pair));
+
+  return {
+    monthKey,
+    label: formatMonthLabel(monthKey),
+    totalTrades: trades.length,
+    wins,
+    losses,
+    flat,
+    totalPnL: roundValue(trades.length ? totalPnL : toNumber(statMonth ? statMonth.pnl : 0)),
+    winRate: trades.length ? Math.round((wins / trades.length) * 100) : 0,
+    avgPnL: trades.length ? roundValue(totalPnL / trades.length) : 0,
+    avgRRR: rrrCount ? roundValue(totalRRR / rrrCount) : 0,
+    pairStats,
+    topPair: pairStats[0] || null,
+    bestTrade,
+    worstTrade,
+    hasMonthlyStat: Boolean(statMonth)
+  };
+}
+
+function buildMonthlyAutoSummary(summary) {
+  if (!summary.totalTrades) {
+    return `Belum ada trade yang tercatat pada ${summary.label}. Anda tetap bisa menulis evaluasi dan rencana trading untuk bulan ini lalu menyimpannya di browser ini.`;
+  }
+
+  const tone = summary.totalPnL > 0 ? "positif" : summary.totalPnL < 0 ? "negatif" : "netral";
+  const topPair = summary.topPair
+    ? `${summary.topPair.pair} menjadi pair terbaik dengan PnL ${formatSignedNumber(summary.topPair.pnl)} dari ${summary.topPair.trades} trade.`
+    : "";
+  const bestTrade = summary.bestTrade
+    ? `Trade terbaik datang dari ${summary.bestTrade.pair} dengan hasil ${formatSignedNumber(summary.bestTrade.pnl)}.`
+    : "";
+
+  return `${summary.label} ditutup ${tone} dengan ${summary.totalTrades} trade, win rate ${summary.winRate}%, dan total PnL ${formatSignedNumber(summary.totalPnL)}. ${topPair} ${bestTrade}`.trim();
+}
+
+function getAllAvailableMonthKeys() {
+  const keys = new Set();
+
+  S.trades.forEach(t => {
+    const monthKey = getTradeMonthKey(t.tanggal);
+    if (monthKey) keys.add(monthKey);
+  });
+
+  ((S.stats && S.stats.monthlyPnL) || []).forEach(m => {
+    const monthKey = normalizeMonthKey(m.month);
+    if (monthKey) keys.add(monthKey);
+  });
+
+  Object.keys(S.monthlyReports || {}).forEach(monthKey => {
+    const normalized = normalizeMonthKey(monthKey);
+    if (normalized) keys.add(normalized);
+  });
+
+  return Array.from(keys).sort((a, b) => b.localeCompare(a));
+}
+
+function makeSafeFilePart(value) {
+  return String(value || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9-_]+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "") || "laporan";
+}
+
+function getMonthlyReportNotes(monthKey) {
+  return {
+    summary: (getMonthlyReportField(monthKey, "summary") || "-").trim() || "-",
+    lessons: (getMonthlyReportField(monthKey, "lessons") || "-").trim() || "-",
+    actionPlan: (getMonthlyReportField(monthKey, "actionPlan") || "-").trim() || "-"
+  };
+}
+
+function textToHtml(value) {
+  return esc(String(value || "-")).replace(/\n/g, "<br>");
+}
+
+function buildMonthlyReportExportState(monthKey) {
+  return {
+    monthKey,
+    summary: buildMonthlyTradeSummary(monthKey),
+    saved: S.monthlyReports[monthKey] || {},
+    notes: getMonthlyReportNotes(monthKey),
+    exportedAt: new Date().toISOString()
+  };
+}
+
+function downloadFile(content, fileName, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = fileName;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function buildMonthlyPairsTableRows(summary) {
+  if (!summary.pairStats.length) {
+    return `<tr><td colspan="5">Tidak ada data pair pada periode ini.</td></tr>`;
+  }
+
+  return summary.pairStats.slice(0, 10).map((pair, index) => `
+    <tr>
+      <td>${index + 1}</td>
+      <td>${esc(pair.pair)}</td>
+      <td>${pair.trades}</td>
+      <td>${pair.winRate}%</td>
+      <td>${formatSignedNumber(pair.pnl)}</td>
+    </tr>`).join("");
+}
+
+function buildMonthlyReportExcelHtml(monthKey) {
+  const state = buildMonthlyReportExportState(monthKey);
+  const { summary, saved, notes, exportedAt } = state;
+
+  return `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan Bulanan ${esc(summary.label)}</title>
+  <style>
+    body { font-family: Arial, sans-serif; color: #0f172a; padding: 24px; }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    .meta { margin-bottom: 20px; color: #475569; font-size: 12px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+    th, td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #e2e8f0; font-weight: 700; }
+    .section-title { margin: 24px 0 10px; font-size: 16px; font-weight: 700; }
+    .note-box { border: 1px solid #cbd5e1; padding: 12px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Laporan Bulanan ${esc(summary.label)}</h1>
+  <div class="meta">
+    User: ${esc(S.user ? `${S.user.displayName} (@${S.user.username || "user"})` : "-")}<br>
+    Diekspor: ${esc(formatSavedAt(exportedAt))}<br>
+    Tersimpan di app: ${esc(saved.savedAt ? formatSavedAt(saved.savedAt) : "-")}
+  </div>
+
+  <div class="section-title">Ringkasan</div>
+  <table>
+    <tr><th>Total Trade</th><td>${summary.totalTrades}</td><th>Win Rate</th><td>${summary.winRate}%</td></tr>
+    <tr><th>Win / Loss / BE</th><td>${summary.wins} / ${summary.losses} / ${summary.flat}</td><th>Total PnL</th><td>${formatSignedNumber(summary.totalPnL)}</td></tr>
+    <tr><th>Avg PnL</th><td>${formatNumber(summary.avgPnL)}</td><th>Avg RRR</th><td>${formatNumber(summary.avgRRR)}R</td></tr>
+    <tr><th>Top Pair</th><td>${summary.topPair ? esc(summary.topPair.pair) : "-"}</td><th>Trade Terbaik</th><td>${summary.bestTrade ? `${esc(summary.bestTrade.pair)} (${formatSignedNumber(summary.bestTrade.pnl)})` : "-"}</td></tr>
+  </table>
+
+  <div class="section-title">Pair Terbaik</div>
+  <table>
+    <tr><th>No</th><th>Pair</th><th>Total Trade</th><th>Win Rate</th><th>PnL</th></tr>
+    ${buildMonthlyPairsTableRows(summary)}
+  </table>
+
+  <div class="section-title">Catatan Bulanan</div>
+  <div class="note-box"><strong>Ringkasan:</strong><br>${textToHtml(notes.summary)}</div>
+  <div class="note-box"><strong>Pelajaran Penting:</strong><br>${textToHtml(notes.lessons)}</div>
+  <div class="note-box"><strong>Rencana Bulan Depan:</strong><br>${textToHtml(notes.actionPlan)}</div>
+</body>
+</html>`;
+}
+
+function exportMonthlyReportExcel() {
+  captureMonthlyReportDraft(S.monthlyReportMonth || getCurrentMonthKey());
+
+  const monthKey = S.monthlyReportMonth || getCurrentMonthKey();
+  const summary = buildMonthlyTradeSummary(monthKey);
+  const content = "\ufeff" + buildMonthlyReportExcelHtml(monthKey);
+
+  downloadFile(
+    content,
+    `laporan-bulanan-${makeSafeFilePart(monthKey)}.xls`,
+    "application/vnd.ms-excel;charset=utf-8"
+  );
+
+  showToast("Laporan " + summary.label + " berhasil diexport ke Excel", "success");
+}
+
+function buildMonthlyReportPdfHtml(monthKey) {
+  const state = buildMonthlyReportExportState(monthKey);
+  const { summary, saved, notes, exportedAt } = state;
+  const pairRows = summary.pairStats.length
+    ? summary.pairStats.slice(0, 10).map((pair, index) => `
+      <tr>
+        <td>${index + 1}</td>
+        <td>${esc(pair.pair)}</td>
+        <td>${pair.trades}</td>
+        <td>${pair.winRate}%</td>
+        <td>${formatSignedNumber(pair.pnl)}</td>
+      </tr>`).join("")
+    : `<tr><td colspan="5">Tidak ada data pair pada periode ini.</td></tr>`;
+
+  return `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Laporan Bulanan ${esc(summary.label)}</title>
+  <style>
+    body { font-family: Arial, sans-serif; color: #0f172a; padding: 32px; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    p { margin: 0; }
+    .meta { margin-bottom: 24px; color: #475569; font-size: 12px; line-height: 1.7; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+    .card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; }
+    .label { font-size: 11px; text-transform: uppercase; color: #64748b; margin-bottom: 6px; }
+    .value { font-size: 22px; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; }
+    th, td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; }
+    .note-box { border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+    .note-title { font-weight: 700; margin-bottom: 6px; }
+    @media print {
+      body { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Laporan Bulanan ${esc(summary.label)}</h1>
+  <div class="meta">
+    User: ${esc(S.user ? `${S.user.displayName} (@${S.user.username || "user"})` : "-")}<br>
+    Diekspor: ${esc(formatSavedAt(exportedAt))}<br>
+    Tersimpan di app: ${esc(saved.savedAt ? formatSavedAt(saved.savedAt) : "-")}
+  </div>
+
+  <div class="grid">
+    <div class="card"><div class="label">Total Trade</div><div class="value">${summary.totalTrades}</div></div>
+    <div class="card"><div class="label">Win Rate</div><div class="value">${summary.winRate}%</div></div>
+    <div class="card"><div class="label">Total PnL</div><div class="value">${formatSignedNumber(summary.totalPnL)}</div></div>
+    <div class="card"><div class="label">Avg RRR</div><div class="value">${formatNumber(summary.avgRRR)}R</div></div>
+  </div>
+
+  <h2>Pair Terbaik</h2>
+  <table>
+    <tr><th>No</th><th>Pair</th><th>Total Trade</th><th>Win Rate</th><th>PnL</th></tr>
+    ${pairRows}
+  </table>
+
+  <h2>Catatan Bulanan</h2>
+  <div class="note-box"><div class="note-title">Ringkasan</div><div>${textToHtml(notes.summary)}</div></div>
+  <div class="note-box"><div class="note-title">Pelajaran Penting</div><div>${textToHtml(notes.lessons)}</div></div>
+  <div class="note-box"><div class="note-title">Rencana Bulan Depan</div><div>${textToHtml(notes.actionPlan)}</div></div>
+</body>
+</html>`;
+}
+
+function exportMonthlyReportPdf() {
+  captureMonthlyReportDraft(S.monthlyReportMonth || getCurrentMonthKey());
+
+  const monthKey = S.monthlyReportMonth || getCurrentMonthKey();
+  const summary = buildMonthlyTradeSummary(monthKey);
+  const printWindow = window.open("", "_blank", "width=1000,height=720");
+
+  if (!printWindow) {
+    showToast("Popup diblokir. Izinkan popup untuk export PDF.", "error");
+    return;
+  }
+
+  printWindow.document.open();
+  printWindow.document.write(buildMonthlyReportPdfHtml(monthKey));
+  printWindow.document.close();
+  printWindow.onafterprint = function() { printWindow.close(); };
+
+  setTimeout(() => {
+    printWindow.focus();
+    printWindow.print();
+  }, 300);
+
+  showToast("Dialog PDF untuk " + summary.label + " dibuka", "success");
+}
+
+function renderMonthlyReport(options = {}) {
+  const el = document.getElementById("monthlyReportContent");
+  if (!el) return;
+
+  if (options.captureDraft !== false) {
+    captureMonthlyReportDraft();
+  }
+
+  const availableMonths = getAllAvailableMonthKeys();
+
+  if (!S.monthlyReportMonth) {
+    const latestMonth = availableMonths[0];
+    S.monthlyReportMonth = latestMonth || getCurrentMonthKey();
+  }
+
+  const monthKey = S.monthlyReportMonth;
+  const summary = buildMonthlyTradeSummary(monthKey);
+  const saved = S.monthlyReports[monthKey] || {};
+  const dirty = isMonthlyReportDirty(monthKey);
+  const summaryText = getMonthlyReportField(monthKey, "summary");
+  const lessonsText = getMonthlyReportField(monthKey, "lessons");
+  const actionPlanText = getMonthlyReportField(monthKey, "actionPlan");
+  const availableMonthsText = availableMonths.length
+    ? availableMonths.map(formatMonthLabel).join(", ")
+    : "Belum ada bulan dengan data";
+
+  let statusClass = "";
+  let statusText = "Siap disimpan";
+  if (dirty) {
+    statusClass = "dirty";
+    statusText = "Ada perubahan yang belum disimpan";
+  } else if (saved.savedAt) {
+    statusClass = "saved";
+    statusText = "Tersimpan pada " + formatSavedAt(saved.savedAt);
+  }
+
+  const pnlClass = summary.totalPnL > 0 ? "pos" : summary.totalPnL < 0 ? "neg" : "";
+  const pairRows = summary.pairStats.length
+    ? `<div class="monthly-list">${summary.pairStats.slice(0, 5).map(p => `
+        <div class="monthly-list-item">
+          <div>
+            <div class="monthly-list-title">${esc(p.pair)}</div>
+            <div class="monthly-list-sub">${p.trades} trade · ${p.winRate}% win rate</div>
+          </div>
+          <div class="monthly-list-value ${p.pnl > 0 ? "pos" : p.pnl < 0 ? "neg" : ""}">${formatSignedNumber(p.pnl)}</div>
+        </div>`).join("")}</div>`
+    : `<div class="monthly-empty">Belum ada pair yang tercatat di periode ini. Setelah trade mulai masuk, daftar performa pair akan muncul otomatis.</div>`;
+
+  const snapshotRows = summary.totalTrades
+    ? `<div class="monthly-list">
+        <div class="monthly-list-item">
+          <div>
+            <div class="monthly-list-title">${summary.bestTrade ? esc(summary.bestTrade.pair) : "-"}</div>
+            <div class="monthly-list-sub">Trade terbaik bulan ini</div>
+          </div>
+          <div class="monthly-list-value pos">${summary.bestTrade ? formatSignedNumber(summary.bestTrade.pnl) : "-"}</div>
+        </div>
+        <div class="monthly-list-item">
+          <div>
+            <div class="monthly-list-title">${summary.worstTrade ? esc(summary.worstTrade.pair) : "-"}</div>
+            <div class="monthly-list-sub">Trade terburuk bulan ini</div>
+          </div>
+          <div class="monthly-list-value neg">${summary.worstTrade ? formatSignedNumber(summary.worstTrade.pnl) : "-"}</div>
+        </div>
+        <div class="monthly-list-item">
+          <div>
+            <div class="monthly-list-title">${summary.topPair ? esc(summary.topPair.pair) : "-"}</div>
+            <div class="monthly-list-sub">Pair terbaik berdasarkan total PnL</div>
+          </div>
+          <div class="monthly-list-value ${summary.topPair && summary.topPair.pnl > 0 ? "pos" : summary.topPair && summary.topPair.pnl < 0 ? "neg" : ""}">${summary.topPair ? formatSignedNumber(summary.topPair.pnl) : "-"}</div>
+        </div>
+      </div>`
+    : `<div class="monthly-empty">Belum ada snapshot performa karena periode ini masih kosong dari trade.</div>`;
+
+  const savedNote = saved.savedAt
+    ? `<div class="monthly-inline-note">Laporan terakhir untuk <strong>${esc(summary.label)}</strong> disimpan pada <strong>${esc(formatSavedAt(saved.savedAt))}</strong>.</div>`
+    : "";
+
+  el.innerHTML = `
+    <div style="margin-bottom:32px">
+      <h1 style="font-size:28px;font-weight:800;letter-spacing:-1.5px;color:var(--text)">Laporan Bulanan</h1>
+      <p style="color:var(--text-muted);font-family:var(--mono);font-size:13px;margin-top:4px">Ringkasan bulanan dari trade yang sudah tercatat, lengkap dengan catatan evaluasi yang bisa Anda simpan per periode.</p>
+    </div>
+
+    <div class="filter-bar monthly-toolbar">
+      <div class="filter-group">
+        <label class="filter-label" for="monthlyReportPeriod">Periode Bulan</label>
+        <input class="filter-input focus-visible" type="month" id="monthlyReportPeriod" value="${monthKey}" onchange="changeMonthlyReportPeriod(this.value)">
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Status Simpan</label>
+        <div class="monthly-save-status ${statusClass}">${esc(statusText)}</div>
+      </div>
+      <div class="filter-actions">
+        <button class="btn-filter secondary" onclick="resetMonthlyReportDraft()" title="Buang perubahan yang belum disimpan dan kembali ke versi tersimpan">Reset Draft</button>
+        <button class="btn-filter" onclick="saveMonthlyReport()">Simpan di Browser</button>
+        <button class="btn-filter secondary" onclick="exportMonthlyReportExcel()">Export Excel</button>
+        <button class="btn-filter secondary" onclick="exportMonthlyReportPdf()">Export PDF</button>
+      </div>
+    </div>
+
+    <div style="margin:-8px 0 24px;color:var(--text-muted);font-family:var(--mono);font-size:12px;line-height:1.7">
+      Bulan yang terdeteksi punya data: ${esc(availableMonthsText)}
+    </div>
+
+    <div class="report-grid">
+      <div class="report-card monthly-overview-card">
+        <div class="report-card-title"><i>&#128200;</i> Snapshot ${esc(summary.label)}</div>
+        <div class="monthly-kpis">
+          <div class="monthly-kpi">
+            <div class="monthly-kpi-label">Total Trade</div>
+            <div class="monthly-kpi-value">${summary.totalTrades}</div>
+            <div class="monthly-kpi-sub">${summary.wins} win · ${summary.losses} loss · ${summary.flat} break even</div>
+          </div>
+          <div class="monthly-kpi">
+            <div class="monthly-kpi-label">Total PnL</div>
+            <div class="monthly-kpi-value ${pnlClass}">${formatSignedNumber(summary.totalPnL)}</div>
+            <div class="monthly-kpi-sub">Akumulasi hasil selama bulan ini</div>
+          </div>
+          <div class="monthly-kpi">
+            <div class="monthly-kpi-label">Win Rate</div>
+            <div class="monthly-kpi-value">${summary.winRate}%</div>
+            <div class="monthly-kpi-sub">Rasio kemenangan bulan ini</div>
+          </div>
+          <div class="monthly-kpi">
+            <div class="monthly-kpi-label">Avg PnL</div>
+            <div class="monthly-kpi-value">${formatNumber(summary.avgPnL)}</div>
+            <div class="monthly-kpi-sub">Rata-rata hasil per trade</div>
+          </div>
+          <div class="monthly-kpi">
+            <div class="monthly-kpi-label">Avg RRR</div>
+            <div class="monthly-kpi-value">${formatNumber(summary.avgRRR)}R</div>
+            <div class="monthly-kpi-sub">Rata-rata risk to reward</div>
+          </div>
+          <div class="monthly-kpi">
+            <div class="monthly-kpi-label">Top Pair</div>
+            <div class="monthly-kpi-value" style="font-size:22px">${summary.topPair ? esc(summary.topPair.pair) : "-"}</div>
+            <div class="monthly-kpi-sub">${summary.topPair ? `${summary.topPair.trades} trade · ${summary.topPair.winRate}% WR` : "Belum ada data pair"}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="report-card">
+        <div class="report-card-title"><i>&#127942;</i> Pair Terbaik Bulan Ini</div>
+        ${pairRows}
+      </div>
+
+      <div class="report-card">
+        <div class="report-card-title"><i>&#128221;</i> Insight Otomatis</div>
+        <div class="monthly-inline-note">${esc(buildMonthlyAutoSummary(summary))}</div>
+        ${savedNote}
+      </div>
+
+      <div class="report-card">
+        <div class="report-card-title"><i>&#128269;</i> Detail Cepat</div>
+        ${snapshotRows}
+      </div>
+
+      <div class="report-card monthly-note-card">
+        <div class="report-card-title"><i>&#128190;</i> Catatan Laporan</div>
+        <div class="form-group">
+          <label for="monthlySummaryInput">Ringkasan Bulan Ini</label>
+          <textarea id="monthlySummaryInput" oninput="captureMonthlyReportDraft()" placeholder="Tulis ringkasan performa, kondisi pasar, atau hal penting selama bulan ini...">${esc(summaryText)}</textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group" style="margin-bottom:0">
+            <label for="monthlyLessonsInput">Pelajaran Penting</label>
+            <textarea id="monthlyLessonsInput" oninput="captureMonthlyReportDraft()" placeholder="Apa pola yang berhasil atau perlu dihentikan?">${esc(lessonsText)}</textarea>
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label for="monthlyActionPlanInput">Rencana Bulan Depan</label>
+            <textarea id="monthlyActionPlanInput" oninput="captureMonthlyReportDraft()" placeholder="Tulis target, fokus, dan perbaikan untuk bulan berikutnya...">${esc(actionPlanText)}</textarea>
+          </div>
+        </div>
+        <div class="monthly-note-actions">
+          <button class="btn-filter secondary" onclick="resetMonthlyReportDraft()" title="Buang perubahan yang belum disimpan dan kembali ke versi tersimpan">Reset Draft</button>
+          <button class="btn-filter" onclick="saveMonthlyReport()">Simpan di Browser</button>
+          <button class="btn-filter secondary" onclick="exportMonthlyReportExcel()">Export Excel</button>
+          <button class="btn-filter secondary" onclick="exportMonthlyReportPdf()">Export PDF</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function saveMonthlyReport() {
+  captureMonthlyReportDraft();
+
+  const monthKey = S.monthlyReportMonth || getCurrentMonthKey();
+  const summary = buildMonthlyTradeSummary(monthKey);
+  const draft = S.monthlyReportDrafts[monthKey] || {};
+
+  S.monthlyReports[monthKey] = {
+    month: monthKey,
+    summary: (draft.summary || "").trim(),
+    lessons: (draft.lessons || "").trim(),
+    actionPlan: (draft.actionPlan || "").trim(),
+    snapshot: {
+      totalTrades: summary.totalTrades,
+      totalPnL: summary.totalPnL,
+      winRate: summary.winRate,
+      avgPnL: summary.avgPnL,
+      avgRRR: summary.avgRRR,
+      topPair: summary.topPair ? summary.topPair.pair : ""
+    },
+    savedAt: new Date().toISOString()
+  };
+
+  delete S.monthlyReportDrafts[monthKey];
+  persistMonthlyReports();
+  renderMonthlyReport();
+  showToast("Laporan " + formatMonthLabel(monthKey) + " tersimpan di browser ini", "success");
+}
+
+// MODAL
 function openModal() {
     S.editId = null; // Pastikan null agar dianggap "Add New", bukan "Edit"
     document.getElementById("modalTitleText").textContent = "Tambah Trade";
